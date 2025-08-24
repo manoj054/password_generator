@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 STELLAR Password Generator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Space Background -->
+    <div class="space-background">
+        <canvas id="starfield"></canvas>
+        <div class="nebula-overlay"></div>
+        <div class="cosmic-dust"></div>
+    </div>
+
+    <!-- Loading Portal -->
+    <div class="loading-portal" id="loadingPortal">
+        <div class="portal-container">
+            <div class="portal-ring ring-1"></div>
+            <div class="portal-ring ring-2"></div>
+            <div class="portal-ring ring-3"></div>
+            <div class="portal-core">
+                <div class="core-energy"></div>
+                <div class="core-symbol">
+                    <i class="fas fa-rocket"></i>
+                </div>
+            </div>
+        </div>
+        <div class="loading-text">
+            <div class="loading-title">STELLAR SYSTEM</div>
+            <div class="loading-subtitle">Initializing Quantum Protocols</div>
+            <div class="loading-dots">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+        <div class="warp-progress">
+            <div class="warp-bar"></div>
+        </div>
+    </div>
+
+    <!-- Main Space Station Interface -->
+    <div class="space-station" id="spaceStation" style="opacity: 0;">
+        <!-- Navigation HUD -->
+        <div class="navigation-hud">
+            <div class="container">
+                <div class="hud-grid">
+                    <div class="nav-section">
+                        <div class="station-status">
+                            <div class="status-orb online"></div>
+                            <span>STELLAR STATION ONLINE</span>
+                        </div>
+                    </div>
+                    <div class="nav-center">
+                        <div class="cosmic-title">
+                            <div class="title-glow">STELLAR</div>
+                            <div class="title-main">PASSWORD</div>
+                            <div class="title-sub">GENERATOR</div>
+                        </div>
+                    </div>
+                    <div class="nav-section">
+                        <div class="cosmic-time" id="cosmicTime"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mt-4">
+            <!-- Main Control Console -->
+            <div class="control-console">
+                <div class="console-header">
+                    <div class="header-lights">
+                        <div class="light red"></div>
+                        <div class="light blue"></div>
+                        <div class="light green"></div>
+                    </div>
+                    <div class="console-title">
+                        <i class="fas fa-satellite-dish"></i>
+                        QUANTUM PASSWORD SYNTHESIZER
+                    </div>
+                    <div class="power-indicator">
+                        <div class="power-level"></div>
+                    </div>
+                </div>
+
+                <div class="console-body">
+                    <!-- Holographic Display -->
+                    <div class="holographic-display">
+                        <div class="display-header">
+                            <i class="fas fa-atom"></i>
+                            <span>QUANTUM OUTPUT</span>
+                            <div class="scan-indicator"></div>
+                        </div>
+                        <div class="hologram-container">
+                            <div class="password-hologram">
+                                <input type="text" id="passwordOutput" class="cosmic-output" 
+                                       readonly placeholder="AWAITING QUANTUM GENERATION...">
+                                <div class="hologram-grid"></div>
+                                <div class="energy-field"></div>
+                            </div>
+                            <button class="quantum-extract" id="copyBtn" disabled>
+                                <div class="extract-animation"></div>
+                                <i class="fas fa-download"></i>
+                                <span>COPY</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Control Panels -->
+                    <div class="control-grid">
+                        <!-- Quantum Length Controller -->
+                        <div class="control-panel">
+                            <div class="panel-header">
+                                <div class="panel-icon">
+                                    <i class="fas fa-ruler-combined"></i>
+                                </div>
+                                <div class="panel-title">QUANTUM LENGTH</div>
+                                <div class="panel-status active"></div>
+                            </div>
+                            <div class="panel-content">
+                                <div class="quantum-display">
+                                    <div class="quantum-counter">
+                                        <div class="counter-ring">
+                                            <div class="counter-value" id="lengthValue">0</div>
+                                            <div class="counter-unit">QUBITS</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="quantum-slider">
+                                    <input type="range" id="lengthSlider" class="cosmic-slider" 
+                                           min="0" max="64" value="0">
+                                    <div class="slider-trail">
+                                        <div class="trail-glow"></div>
+                                    </div>
+                                    <div class="slider-markers">
+                                        <span>0</span>
+                                        <span>32</span>
+                                        <span>64</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Element Matrix -->
+                        <div class="control-panel">
+                            <div class="panel-header">
+                                <div class="panel-icon">
+                                    <i class="fas fa-atom"></i>
+                                </div>
+                                <div class="panel-title">ELEMENT MATRIX</div>
+                                <div class="panel-status active"></div>
+                            </div>
+                            <div class="panel-content">
+                                <div class="element-grid">
+                                    <div class="element-card" data-element="uppercase">
+                                        <input type="checkbox" id="uppercase" checked>
+                                        <label for="uppercase" class="element-label">
+                                            <div class="element-symbol">
+                                                <div class="symbol-bg"></div>
+                                                <i class="fas fa-font"></i>
+                                            </div>
+                                            <div class="element-info">
+                                                <div class="element-name">ALPHA-MAJOR</div>
+                                                <div class="element-formula">[A-Z]</div>
+                                            </div>
+                                            <div class="element-energy">
+                                                <div class="energy-orb"></div>
+                                            </div>
+                                        </label>
+                                    </div>
+
+                                    <div class="element-card" data-element="lowercase">
+                                        <input type="checkbox" id="lowercase" checked>
+                                        <label for="lowercase" class="element-label">
+                                            <div class="element-symbol">
+                                                <div class="symbol-bg"></div>
+                                                <i class="fas fa-font"></i>
+                                            </div>
+                                            <div class="element-info">
+                                                <div class="element-name">ALPHA-MINOR</div>
+                                                <div class="element-formula">[a-z]</div>
+                                            </div>
+                                            <div class="element-energy">
+                                                <div class="energy-orb"></div>
+                                            </div>
+                                        </label>
+                                    </div>
+
+                                    <div class="element-card" data-element="numbers">
+                                        <input type="checkbox" id="numbers" checked>
+                                        <label for="numbers" class="element-label">
+                                            <div class="element-symbol">
+                                                <div class="symbol-bg"></div>
+                                                <i class="fas fa-hashtag"></i>
+                                            </div>
+                                            <div class="element-info">
+                                                <div class="element-name">NUMERIC</div>
+                                                <div class="element-formula">[0-9]</div>
+                                            </div>
+                                            <div class="element-energy">
+                                                <div class="energy-orb"></div>
+                                            </div>
+                                        </label>
+                                    </div>
+
+                                    <div class="element-card" data-element="symbols">
+                                        <input type="checkbox" id="symbols">
+                                        <label for="symbols" class="element-label">
+                                            <div class="element-symbol">
+                                                <div class="symbol-bg"></div>
+                                                <i class="fas fa-asterisk"></i>
+                                            </div>
+                                            <div class="element-info">
+                                                <div class="element-name">EXOTIC</div>
+                                                <div class="element-formula">[!@#$]</div>
+                                            </div>
+                                            <div class="element-energy">
+                                                <div class="energy-orb"></div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quantum Generator -->
+                    <div class="quantum-generator">
+                        <button class="warp-button" id="generateBtn">
+                            <div class="warp-core">
+                                <div class="core-rings">
+                                    <div class="ring ring-1"></div>
+                                    <div class="ring ring-2"></div>
+                                    <div class="ring ring-3"></div>
+                                </div>
+                                <div class="warp-content">
+                                    <i class="fas fa-rocket"></i>
+                                    <span class="warp-text">ENGAGE WARP SYNTHESIS</span>
+                                </div>
+                                <div class="energy-particles">
+                                    <div class="particle"></div>
+                                    <div class="particle"></div>
+                                    <div class="particle"></div>
+                                    <div class="particle"></div>
+                                    <div class="particle"></div>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Stellar Analysis -->
+                    <div class="stellar-analysis" id="stellarAnalysis" style="display: none;">
+                        <div class="analysis-header">
+                            <div class="header-icon">
+                                <i class="fas fa-satellite"></i>
+                            </div>
+                            <div class="header-title">STELLAR SECURITY ANALYSIS</div>
+                            <div class="analysis-status" id="analysisStatus">SCANNING COSMOS...</div>
+                        </div>
+                        <div class="analysis-grid">
+                            <div class="orbital-scanner">
+                                <div class="scanner-container">
+                                    <div class="orbital-rings">
+                                        <div class="orbit orbit-1">
+                                            <div class="planet planet-1"></div>
+                                        </div>
+                                        <div class="orbit orbit-2">
+                                            <div class="planet planet-2"></div>
+                                        </div>
+                                        <div class="orbit orbit-3">
+                                            <div class="planet planet-3"></div>
+                                        </div>
+                                    </div>
+                                    <div class="central-star"></div>
+                                </div>
+                            </div>
+                            <div class="cosmic-metrics">
+                                <div class="metric-row">
+                                    <div class="metric-label">COSMIC ENTROPY</div>
+                                    <div class="metric-gauge">
+                                        <div class="gauge-track">
+                                            <div class="gauge-fill" id="entropyGauge"></div>
+                                        </div>
+                                    </div>
+                                    <div class="metric-value" id="entropyValue">0%</div>
+                                </div>
+                                <div class="metric-row">
+                                    <div class="metric-label">STELLAR STRENGTH</div>
+                                    <div class="metric-gauge">
+                                        <div class="gauge-track">
+                                            <div class="gauge-fill" id="strengthGauge"></div>
+                                        </div>
+                                    </div>
+                                    <div class="metric-value" id="strengthValue">0%</div>
+                                </div>
+                                <div class="metric-row">
+                                    <div class="metric-label">QUANTUM COMPLEXITY</div>
+                                    <div class="metric-gauge">
+                                        <div class="gauge-track">
+                                            <div class="gauge-fill" id="complexityGauge"></div>
+                                        </div>
+                                    </div>
+                                    <div class="metric-value" id="complexityValue">0%</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="threat-assessment">
+                            <div class="assessment-header">COSMIC THREAT LEVEL</div>
+                            <div class="threat-level" id="threatLevel">UNKNOWN</div>
+                            <div class="assessment-details" id="assessmentDetails"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Notifications -->
+        <div class="cosmic-notifications" id="notifications"></div>
+    </div>
+
+    <!-- Space JavaScript with Cosmic Animations -->
+    <script>
+        // Global space variables
+        let stars = [];
+        let isGenerating = false;
+        
+        // Initialize space environment
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeStarfield();
+            startWarpSequence();
+            initializeCosmicTime();
+            initializeSpaceControls();
+        });
+
+        // Animated Starfield
+        function initializeStarfield() {
+            const canvas = document.getElementById('starfield');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            // Create stars
+            for (let i = 0; i < 200; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    z: Math.random() * 1000,
+                    speed: Math.random() * 2 + 1,
+                    brightness: Math.random()
+                });
+            }
+            
+            function animateStarfield() {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                stars.forEach(star => {
+                    star.z -= star.speed;
+                    if (star.z <= 0) {
+                        star.x = Math.random() * canvas.width;
+                        star.y = Math.random() * canvas.height;
+                        star.z = 1000;
+                    }
+                    
+                    const x = (star.x - canvas.width / 2) * (1000 / star.z) + canvas.width / 2;
+                    const y = (star.y - canvas.height / 2) * (1000 / star.z) + canvas.height / 2;
+                    const size = (1 - star.z / 1000) * 3;
+                    const opacity = star.brightness * (1 - star.z / 1000);
+                    
+                    if (x >= 0 && x <= canvas.width && y >= 0 && y <= canvas.height) {
+                        ctx.beginPath();
+                        ctx.arc(x, y, size, 0, 2 * Math.PI);
+                        ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
+                        ctx.fill();
+                        
+                        // Star trail effect
+                        const prevX = (star.x - canvas.width / 2) * (1000 / (star.z + star.speed)) + canvas.width / 2;
+                        const prevY = (star.y - canvas.height / 2) * (1000 / (star.z + star.speed)) + canvas.height / 2;
+                        
+                        ctx.beginPath();
+                        ctx.moveTo(prevX, prevY);
+                        ctx.lineTo(x, y);
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${opacity * 0.5})`;
+                        ctx.lineWidth = size * 0.5;
+                        ctx.stroke();
+                    }
+                });
+                
+                requestAnimationFrame(animateStarfield);
+            }
+            
+            animateStarfield();
+            
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+        }
+
+        // Epic Warp Loading Sequence
+        function startWarpSequence() {
+            const loadingPortal = document.getElementById('loadingPortal');
+            const spaceStation = document.getElementById('spaceStation');
+            const warpBar = document.querySelector('.warp-bar');
+            
+            let progress = 0;
+            
+            // Animate loading dots
+            const dots = document.querySelectorAll('.loading-dots span');
+            setInterval(() => {
+                dots.forEach((dot, index) => {
+                    setTimeout(() => {
+                        dot.style.opacity = dot.style.opacity === '1' ? '0.3' : '1';
+                    }, index * 200);
+                });
+            }, 1500);
+            
+            // Warp progress
+            const progressInterval = setInterval(() => {
+                progress += Math.random() * 12;
+                if (progress > 100) progress = 100;
+                
+                warpBar.style.width = `${progress}%`;
+                
+                if (progress >= 100) {
+                    clearInterval(progressInterval);
+                    
+                    setTimeout(() => {
+                        loadingPortal.style.transform = 'scale(0)';
+                        loadingPortal.style.opacity = '0';
+                        
+                        setTimeout(() => {
+                            loadingPortal.style.display = 'none';
+                            spaceStation.style.opacity = '1';
+                        }, 1000);
+                    }, 1500);
+                }
+            }, 100);
+        }
+
+        // Cosmic Time Display
+        function initializeCosmicTime() {
+            const timeDisplay = document.getElementById('cosmicTime');
+            
+            function updateCosmicTime() {
+                const now = new Date();
+                const stardate = 2400000 + Math.floor(now.getTime() / 86400000);
+                timeDisplay.textContent = `STARDATE: ${stardate.toFixed(1)}`;
+            }
+            
+            updateCosmicTime();
+            setInterval(updateCosmicTime, 1000);
+        }
+
+        // Initialize Space Controls
+        function initializeSpaceControls() {
+            const lengthSlider = document.getElementById('lengthSlider');
+            const lengthValue = document.getElementById('lengthValue');
+            const generateBtn = document.getElementById('generateBtn');
+            const copyBtn = document.getElementById('copyBtn');
+            const passwordOutput = document.getElementById('passwordOutput');
+            
+            // Quantum length control
+            lengthSlider.addEventListener('input', function() {
+                const value = this.value;
+                lengthValue.textContent = value;
+                
+                // Special handling for zero
+                if (value == 0) {
+                    lengthValue.style.color = '#ff4757';
+                    document.querySelector('.counter-ring').style.borderColor = '#ff4757';
+                    document.querySelector('.counter-ring').style.boxShadow = '0 0 20px #ff4757';
+                } else {
+                    lengthValue.style.color = '#00d4ff';
+                    document.querySelector('.counter-ring').style.borderColor = '#00d4ff';
+                    document.querySelector('.counter-ring').style.boxShadow = '';
+                }
+                
+                // Quantum counter animation
+                document.querySelector('.counter-ring').style.transform = 'scale(1.1) rotate(10deg)';
+                
+                setTimeout(() => {
+                    document.querySelector('.counter-ring').style.transform = 'scale(1) rotate(0deg)';
+                }, 300);
+                
+                // Update trail glow
+                const percentage = (value - 0) / (64 - 0) * 100;
+                document.querySelector('.trail-glow').style.width = `${percentage}%`;
+            });
+
+            // Element matrix toggles
+            document.querySelectorAll('.element-card input').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const card = this.closest('.element-card');
+                    const energyOrb = card.querySelector('.energy-orb');
+                    
+                    if (this.checked) {
+                        card.classList.add('active');
+                        energyOrb.style.background = 'radial-gradient(circle, #00d4ff, #0066cc)';
+                        energyOrb.style.boxShadow = '0 0 20px #00d4ff';
+                        
+                        // Power-up effect
+                        card.style.transform = 'translateY(-5px) scale(1.02)';
+                        setTimeout(() => {
+                            card.style.transform = '';
+                        }, 300);
+                    } else {
+                        card.classList.remove('active');
+                        energyOrb.style.background = 'radial-gradient(circle, #666, #333)';
+                        energyOrb.style.boxShadow = '';
+                    }
+                });
+                
+                // Initialize active states
+                if (checkbox.checked) {
+                    checkbox.dispatchEvent(new Event('change'));
+                }
+            });
+
+            // Warp button engagement
+            generateBtn.addEventListener('click', async function() {
+                if (isGenerating) return;
+                
+                const length = parseInt(lengthSlider.value);
+                
+                // Check for zero length
+                if (length === 0) {
+                    createCosmicNotification('QUANTUM LENGTH CANNOT BE ZERO', 'error');
+                    
+                    // Animate counter ring with error
+                    const counterRing = document.querySelector('.counter-ring');
+                    counterRing.style.animation = 'quantumError 0.5s ease-out';
+                    
+                    setTimeout(() => {
+                        counterRing.style.animation = '';
+                    }, 500);
+                    
+                    return;
+                }
+                
+                await engageWarpSynthesis();
+            });
+
+            // Quantum extraction
+            copyBtn.addEventListener('click', async function() {
+                const password = passwordOutput.value;
+                
+                try {
+                    await navigator.clipboard.writeText(password);
+                    
+                    // Success sequence
+                    this.innerHTML = '<div class="extract-animation"></div><i class="fas fa-check"></i><span>EXTRACTED</span>';
+                    this.style.background = 'linear-gradient(135deg, #00ff88, #00d4ff)';
+                    
+                    createCosmicNotification('QUANTUM DATA EXTRACTED TO DATABANK', 'success');
+                    
+                    // Hologram glitch effect
+                    passwordOutput.style.animation = 'hologramGlitch 0.8s ease-out';
+                    
+                    setTimeout(() => {
+                        this.innerHTML = '<div class="extract-animation"></div><i class="fas fa-download"></i><span>EXTRACT</span>';
+                        this.style.background = '';
+                        passwordOutput.style.animation = '';
+                    }, 3000);
+                    
+                } catch (error) {
+                    createCosmicNotification('EXTRACTION PROTOCOL FAILED', 'error');
+                }
+            });
+        }
+
+        // Engage Warp Synthesis
+        async function engageWarpSynthesis() {
+            isGenerating = true;
+            const generateBtn = document.getElementById('generateBtn');
+            const passwordOutput = document.getElementById('passwordOutput');
+            const stellarAnalysis = document.getElementById('stellarAnalysis');
+            
+            // Stage 1: Warp Core Activation
+            generateBtn.classList.add('warp-active');
+            generateBtn.querySelector('.warp-text').textContent = 'CHARGING WARP CORE...';
+            
+            // Stage 2: Energy buildup
+            passwordOutput.value = 'QUANTUM SYNTHESIS INITIATED...';
+            passwordOutput.style.color = '#ffaa00';
+            
+            // Stage 3: Show stellar analysis
+            stellarAnalysis.style.display = 'block';
+            setTimeout(() => stellarAnalysis.classList.add('active'), 100);
+            
+            // Stage 4: Orbital scanner activation
+            document.querySelectorAll('.orbit').forEach((orbit, index) => {
+                orbit.style.animationPlayState = 'running';
+                orbit.style.animationDelay = `${index * 0.5}s`;
+            });
+            
+            // Stage 5: Get synthesis data
+            const formData = {
+                length: parseInt(document.getElementById('lengthSlider').value),
+                uppercase: document.getElementById('uppercase').checked,
+                lowercase: document.getElementById('lowercase').checked,
+                numbers: document.getElementById('numbers').checked,
+                symbols: document.getElementById('symbols').checked
+            };
+            
+            try {
+                // Simulate warp synthesis time
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                const response = await fetch('/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                
+                const data = await response.json();
+                
+                // Stage 6: Quantum password materialization
+                await materializeQuantumPassword(data.password);
+                
+                // Stage 7: Stellar security analysis
+                if (data.strength) {
+                    await performStellarAnalysis(data.strength);
+                }
+                
+                document.getElementById('copyBtn').disabled = false;
+                createCosmicNotification('QUANTUM SYNTHESIS COMPLETE', 'success');
+                
+            } catch (error) {
+                passwordOutput.value = 'SYNTHESIS_MATRIX_ERROR';
+                passwordOutput.style.color = '#ff4757';
+                createCosmicNotification('WARP CORE BREACH DETECTED', 'error');
+            }
+            
+            // Reset warp core
+            generateBtn.classList.remove('warp-active');
+            generateBtn.querySelector('.warp-text').textContent = 'ENGAGE WARP SYNTHESIS';
+            isGenerating = false;
+        }
+
+        // Quantum Password Materialization
+        async function materializeQuantumPassword(finalPassword) {
+            const passwordOutput = document.getElementById('passwordOutput');
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*';
+            
+            // Stage 1: Quantum fluctuation
+            for (let i = 0; i < 15; i++) {
+                let quantumString = '';
+                for (let j = 0; j < finalPassword.length; j++) {
+                    quantumString += chars[Math.floor(Math.random() * chars.length)];
+                }
+                passwordOutput.value = quantumString;
+                await new Promise(resolve => setTimeout(resolve, 80));
+            }
+            
+            // Stage 2: Particle stabilization
+            let stabilizedPassword = '';
+            for (let i = 0; i < finalPassword.length; i++) {
+                // Random character phase
+                for (let j = 0; j < 3; j++) {
+                    const partialPassword = stabilizedPassword + 
+                        chars[Math.floor(Math.random() * chars.length)] + 
+                        finalPassword.slice(i + 1);
+                    passwordOutput.value = partialPassword;
+                    await new Promise(resolve => setTimeout(resolve, 50));
+                }
+                stabilizedPassword += finalPassword[i];
+                passwordOutput.value = stabilizedPassword + finalPassword.slice(i + 1);
+            }
+            
+            passwordOutput.style.color = '#00d4ff';
+            passwordOutput.style.textShadow = '0 0 15px #00d4ff, 0 0 30px #00d4ff';
+        }
+
+        // Stellar Security Analysis
+        async function performStellarAnalysis(strengthData) {
+            const { strength, score, feedback } = strengthData;
+            
+            // Animate cosmic metrics
+            const entropyGauge = document.getElementById('entropyGauge');
+            const strengthGauge = document.getElementById('strengthGauge');
+            const complexityGauge = document.getElementById('complexityGauge');
+            
+            const entropyValue = document.getElementById('entropyValue');
+            const strengthValue = document.getElementById('strengthValue');
+            const complexityValue = document.getElementById('complexityValue');
+            
+            const threatLevel = document.getElementById('threatLevel');
+            const assessmentDetails = document.getElementById('assessmentDetails');
+            
+            // Calculate cosmic percentages
+            const entropyPercent = Math.min(score * 16, 100);
+            const strengthPercent = Math.min((score / 6) * 100, 100);
+            const complexityPercent = Math.min(score * 15, 100);
+            
+            // Animate gauges with cosmic effects
+            await animateCosmicGauge(entropyGauge, entropyValue, entropyPercent);
+            await animateCosmicGauge(strengthGauge, strengthValue, strengthPercent);
+            await animateCosmicGauge(complexityGauge, complexityValue, complexityPercent);
+            
+            // Set cosmic threat level
+            let levelColor = '#ff4757';
+            let levelText = 'COSMIC STORM';
+            
+            if (strength === 'Strong') {
+                levelColor = '#00d4ff';
+                levelText = 'STELLAR CALM';
+            } else if (strength === 'Medium') {
+                levelColor = '#ffaa00';
+                levelText = 'SOLAR FLARE';
+            }
+            
+            threatLevel.textContent = levelText;
+            threatLevel.style.color = levelColor;
+            threatLevel.style.textShadow = `0 0 10px ${levelColor}`;
+            
+            // Set cosmic assessment
+            if (feedback.length > 0) {
+                assessmentDetails.textContent = `COSMIC RECOMMENDATIONS: ${feedback.join(', ').toUpperCase()}`;
+            } else {
+                assessmentDetails.textContent = 'ALL STELLAR PARAMETERS OPTIMAL FOR DEEP SPACE TRAVEL';
+                assessmentDetails.style.color = '#00d4ff';
+            }
+            
+            document.getElementById('analysisStatus').textContent = 'STELLAR SCAN COMPLETE';
+        }
+
+        // Animate Cosmic Gauges
+        function animateCosmicGauge(gauge, valueDisplay, targetPercent) {
+            return new Promise(resolve => {
+                let currentPercent = 0;
+                const increment = targetPercent / 40;
+                
+                const interval = setInterval(() => {
+                    currentPercent += increment;
+                    if (currentPercent >= targetPercent) {
+                        currentPercent = targetPercent;
+                        clearInterval(interval);
+                        resolve();
+                    }
+                    
+                    gauge.style.width = `${currentPercent}%`;
+                    valueDisplay.textContent = `${Math.floor(currentPercent)}%`;
+                    
+                    // Cosmic color coding
+                    if (currentPercent >= 80) {
+                        gauge.style.background = 'linear-gradient(90deg, #00d4ff, #0099ff)';
+                        gauge.style.boxShadow = '0 0 20px #00d4ff';
+                    } else if (currentPercent >= 50) {
+                        gauge.style.background = 'linear-gradient(90deg, #ffaa00, #ff6600)';
+                        gauge.style.boxShadow = '0 0 20px #ffaa00';
+                    } else {
+                        gauge.style.background = 'linear-gradient(90deg, #ff4757, #ff3333)';
+                        gauge.style.boxShadow = '0 0 20px #ff4757';
+                    }
+                }, 60);
+            });
+        }
+
+        // Cosmic Notification System
+        function createCosmicNotification(message, type) {
+            const container = document.getElementById('notifications');
+            const notification = document.createElement('div');
+            
+            notification.className = `cosmic-notification ${type}`;
+            notification.innerHTML = `
+                <div class="notification-glow"></div>
+                <i class="fas ${type === 'success' ? 'fa-satellite' : 'fa-exclamation-triangle'}"></i>
+                <span>${message}</span>
+                <div class="notification-trail"></div>
+            `;
+            
+            container.appendChild(notification);
+            
+            setTimeout(() => notification.classList.add('show'), 100);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    if (container.contains(notification)) {
+                        container.removeChild(notification);
+                    }
+                }, 500);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
